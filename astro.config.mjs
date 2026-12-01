@@ -19,10 +19,10 @@ export default defineConfig({
   // keeps the sitemap and canonical/OG URLs slash-free too.
   trailingSlash: 'never',
   build: { format: 'file' },
-  // /ig-day-checklist is unlisted for now: no nav link, and kept out of the
-  // sitemap. Remove the filter when the page gets a place in the site.
+  // /ig-day-sources only forwards to the sources section of
+  // /ig-day-checklist, so it is kept out of the sitemap.
   integrations: [
     react(),
-    sitemap({ filter: (page) => !page.includes('/ig-day-checklist') }),
+    sitemap({ filter: (page) => !page.includes('/ig-day-sources') }),
   ],
 });

@@ -3,8 +3,10 @@ import Base from '../layouts/Base.astro';
 import Footer from '../components/Footer.astro';
 
 // Web version of the AI Training and Data Retention Checklist handout
-// (ILTA Information Governance Day, December 2, 2026).  Unlisted for now:
-// no nav link, and filtered out of the sitemap in astro.config.mjs.
+// (ILTA Information Governance Day, December 2, 2026).  The nav's IG Day
+// link opens this page.  The sources sit at the bottom under #sources, and
+// /ig-day-sources (the address printed on the handout) forwards there, so
+// keep that id.
 const title = 'AI Training and Data Retention Checklist | Stewardmark';
 const description =
   'Twelve questions to ask of every AI tool about training and data retention, with current answers for Claude, ChatGPT, Gemini and Harvey.';
@@ -163,11 +165,62 @@ const vendors = [
         says the obligation ended September 26, 2025.
       </p>
 
-      <h2>Sources</h2>
+      <h2 id="sources">Sources</h2>
       <p>
-        The vendor pages behind every line are listed on the{' '}
-        <a href="/ig-day-sources">sources page</a>.
+        These are the vendor pages behind every line above, read November 16 and
+        17, 2026.  The date beside each link is the page's own last-updated date
+        where it shows one.  Vendor terms change often, so check the page before
+        relying on it.
       </p>
+
+      <h3>Anthropic</h3>
+      <ul>
+        <li><a href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training">Is my data used for model training? (consumer), March 16, 2026</a></li>
+        <li><a href="https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-setting">How do I change my model improvement privacy setting?, August 3, 2026</a></li>
+        <li><a href="https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data">How long do you store my data? (consumer), July 1, 2026</a></li>
+        <li><a href="https://www.anthropic.com/news/updates-to-our-consumer-terms">Updates to our consumer terms, August 28, 2025</a></li>
+        <li><a href="https://privacy.claude.com/en/articles/9267385-how-does-claude-for-work-use-my-data">How does Claude for Work use my data?, undated</a></li>
+        <li><a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training">Is my data used for model training? (commercial), August 18, 2026</a></li>
+        <li><a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">How long do you store my organization's data?, July 1, 2026</a></li>
+        <li><a href="https://privacy.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans">Custom data retention for Enterprise, undated</a></li>
+        <li><a href="https://support.claude.com/en/articles/9970975-access-audit-logs">Access audit logs, June 15, 2026</a></li>
+        <li><a href="https://platform.claude.com/docs/en/manage-claude/compliance-api">Compliance API, undated</a></li>
+        <li><a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention">API and data retention, undated</a></li>
+        <li><a href="https://privacy.claude.com/en/articles/8956058-i-have-a-zero-data-retention-agreement-with-anthropic-what-are-the-exceptions">ZDR exceptions, October 15, 2026</a></li>
+      </ul>
+
+      <h3>OpenAI</h3>
+      <ul>
+        <li><a href="https://help.openai.com/en/articles/7730893-data-controls-faq">Data Controls FAQ, relative date only</a></li>
+        <li><a href="https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance">How your data is used to improve model performance, relative date only</a></li>
+        <li><a href="https://help.openai.com/articles/8983778">Chat and file retention in ChatGPT, relative date only</a></li>
+        <li><a href="https://help.openai.com/articles/9261474">Compliance API, undated</a></li>
+        <li><a href="https://openai.com/business-data/">Business data privacy, undated</a></li>
+        <li><a href="https://developers.openai.com/api/docs/guides/your-data">API: your data, undated</a></li>
+        <li><a href="https://developers.openai.com/api/docs/guides/private-safety-processing">Private Safety Processing, undated</a></li>
+        <li><a href="https://openai.com/index/response-to-nyt-data-demands/">Response to NYT data demands, June 5, 2025, updated October 22, 2025</a></li>
+        <li><a href="https://natlawreview.com/article/when-chats-become-evidence-court-affirms-order-requiring-openai-produce-20-million">National Law Review on the 20-million-log order, January 15, 2026</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy">Azure OpenAI data privacy, June 5, 2026</a></li>
+      </ul>
+
+      <h3>Google</h3>
+      <ul>
+        <li><a href="https://support.google.com/gemini/answer/13594961">Gemini Apps Privacy Hub, October 26, 2026</a></li>
+        <li><a href="https://support.google.com/gemini/answer/13278892">Manage and delete your Gemini Apps activity, undated</a></li>
+        <li><a href="https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub">Generative AI in Google Workspace Privacy Hub, November 10, 2026</a></li>
+        <li><a href="https://knowledge.workspace.google.com/vault/retention/retain-gemini-app-messages-with-vault">Retain Gemini app messages with Vault, November 10, 2026</a></li>
+        <li><a href="https://ai.google.dev/gemini-api/terms">Gemini API terms, April 28, 2026</a></li>
+        <li><a href="https://ai.google.dev/gemini-api/docs/usage-policies">Gemini API abuse monitoring, June 9, 2026</a></li>
+        <li><a href="https://ai.google.dev/gemini-api/docs/logs-policy">Gemini API logs policy, October 26, 2026</a></li>
+        <li><a href="https://ai.google.dev/gemini-api/docs/zdr">Gemini API zero data retention, September 14, 2026</a></li>
+        <li><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention">Agent Platform zero data retention, November 12, 2026</a></li>
+      </ul>
+
+      <h3>Harvey</h3>
+      <ul>
+        <li>Harvey, by email, November 17, 2026</li>
+        <li><a href="https://help.harvey.ai/articles/understanding-retention-policies">Understanding Retention Policies, December 16, 2025</a> (Harvey login required)</li>
+      </ul>
     </div>
   </section>
 
@@ -198,6 +251,12 @@ const vendors = [
     font-weight: 600;
     letter-spacing: -0.01em;
     margin: 36px 0 10px;
+    scroll-margin-top: 24px;
+  }
+  .legal h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 24px 0 8px;
   }
   .legal p,
   .legal li {
@@ -212,6 +271,10 @@ const vendors = [
   .legal ol {
     margin: 0 0 14px;
     padding-left: 1.6em;
+  }
+  .legal ul {
+    margin: 0 0 14px;
+    padding-left: 1.2em;
   }
   .legal li {
     margin: 0 0 8px;
