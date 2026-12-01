@@ -5,6 +5,8 @@ import Logo from './Logo.astro';
 const site = (await getEntry('site', 'site'))!.data;
 // Services jumps to the home-page section from any page; Contact is its own
 // route (contactHref). The header is identical site-wide.
+// IG Day opens the checklist handout from ILTA Information Governance Day
+// (December 2, 2026). Its label is set here, not in site.md.
 ---
 
 <header class="nav band">
@@ -15,6 +17,7 @@ const site = (await getEntry('site', 'site'))!.data;
     <nav class="nav__links" aria-label="Primary">
       <a href="/#services" class="nav__link">{site.nav.services}</a>
       <a href="/articles" class="nav__link">{site.nav.articles}</a>
+      <a href="/ig-day-checklist" class="nav__link">IG Day</a>
       <a href="/about" class="nav__link">{site.nav.about}</a>
       <a href={site.contactHref} class="nav__link nav__cta">{site.nav.contact}</a>
     </nav>
