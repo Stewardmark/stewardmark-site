@@ -159,26 +159,28 @@ Google Cloud's Agent Platform, formerly Vertex AI, is where ZDR lives at Google.
 
 | Item | Default | For zero data retention |
 | --- | --- | --- |
-| Implicit caching | On, cleared within 24 hours | Disable per project |
+| Implicit caching | On, in memory and on disk, cleared within 24 hours | Turn off all caching per project.  A narrower setting turns off only the disk copy |
 | Request-response logging | Off | Leave it off |
 | Interactions API | `store` defaults to true | Set `store` to false |
 | Live API session resumption | Off | Leave it off |
 | Grounding with Google Search | Stores derived queries up to 3 days and cannot be disabled | Use Web Grounding for Enterprise |
 | Grounding with Google Maps | Stores prompts and output for 30 days and cannot be disabled | Do not use it |
 | Deep Research agent | Stores session data for 7 days and cannot be disabled | Delete sessions early, or do not use it |
+| CodeMender | Stores session state for up to 7 days | Delete sessions early, or do not use it |
+| Sandbox snapshots | Kept for the life of the sandbox | Do not use the Snapshot API |
 
 Abuse monitoring is the part that depends on your contract.  For standard Google models, Google logs a prompt only when its automated classifiers flag it.  Those logs are kept up to 90 days and authorized employees may review them.  Google says this applies to customers on its online Google Cloud Platform Terms of Service, and that customers with a Google Cloud Master Agreement are exempt from prompt logging by default.  Customer-managed encryption keys do not cover these logs.
 
-Frontier models follow different rules, as they do at Anthropic and OpenAI.  For models Google designates as Google Frontier Models, which include Gemini 4 Neon and Gemini 4 Carbon, it may log prompts and responses for up to 30 days.  Master Agreement customers get logging that Google describes as ZDR-aligned, with no human review by default.  The list includes a cyber version of Gemini 4 Argon and does not include standard Gemini 4 Argon, so ask which category applies before you design around it.
+Frontier models follow different rules, as they do at Anthropic and OpenAI.  For models Google designates as Google Frontier Models, it may log prompts and responses for up to 30 days.  Master Agreement customers get logging that Google describes as ZDR-aligned, with no human review by default.  As of December 21, 2026 the list is Gemini Helium, Gemini Neon, Gemini Carbon, the cyber versions of Neon and Carbon, and Gemini Argon Cyber Permissive.  Standard Gemini Argon is not on it, so ask which category applies before you design around it.
 
-Third-party models on the platform carry their own rules.  Google designates Claude Fable and Mythos and OpenAI's flagship GPT models as Advanced AI, which means prompts and responses are logged for up to 30 days.  ZDR for the OpenAI models is requested through the Google Cloud account team, and an existing ZDR approval on OpenAI's own API does not carry over.
+Third-party models on the platform carry their own rules.  Google designates Claude Opus 5.6, Claude Fable, Claude Mythos, and OpenAI's flagship GPT models as Advanced AI, which means prompts and responses are logged by default for up to 30 days.  Other Claude Opus, Sonnet, and Haiku models do not carry that logging unless the project is enrolled in Anthropic's Cyber Verification Program.  ZDR for Fable and Mythos means enrolling the project in Anthropic's Enterprise Frontier Safeguards program.  ZDR for Opus 5.6 is requested through the Google Cloud account team.  ZDR for the OpenAI models is requested through the Google Cloud account team, and an existing ZDR approval on OpenAI's own API does not carry over.
 
 If you are building on Google's APIs with confidential material:
 
 1. Use Agent Platform, not the Gemini Developer API, for anything that needs ZDR.
 2. Find out whether your Google Cloud use is under the online terms or a Master Agreement.  The answer decides whether abuse logging applies to you.
 3. Work through the table above for each project, and record the result.
-4. Keep Search grounding, Maps grounding, and the Deep Research agent out of ZDR workloads.
+4. Keep Search grounding, Maps grounding, the Deep Research agent, CodeMender, and sandbox snapshots out of ZDR workloads.
 5. Ask the account team which models are designated frontier or Advanced AI before choosing one.
 
 ## Plan by plan
@@ -213,7 +215,7 @@ If you want these settings reviewed and written down for your organization, my [
 
 ## Sources
 
-Everything above reflects Google's published documentation as of December 1, 2026, and Google's November 20, 2026 notice to personal account holders.  Google revises these pages often, so check them before relying on a detail.
+This article was written from Google's published documentation as of December 1, 2026, and Google's November 20, 2026 notice to personal account holders.  Google revises these pages often, so check them before relying on a detail.  Revised December 23, 2026 to match the December 21 versions of Google's Agent Platform pages on zero data retention and abuse monitoring.  The rest was not rechecked in December.
 
 - [Generative AI in Google Workspace Privacy Hub](https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub), Google Workspace Help
 - [Turn the Gemini app on or off](https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/turn-the-gemini-app-on-or-off), Google Workspace Help
