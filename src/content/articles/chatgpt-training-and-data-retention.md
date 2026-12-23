@@ -147,7 +147,7 @@ A few details trip people up:
 
 ### Frontier models and Private Safety Processing
 
-The newest models are where OpenAI and Anthropic now differ most.  Anthropic requires 30-day retention for its Covered Models, apart from an application-only program for approved enterprises.  OpenAI announced on August 19, 2026 that it would keep offering ZDR on frontier models through a system it calls Private Safety Processing, and says GPT-6 Astra supports ZDR for eligible customers.
+The newest models are where OpenAI and Anthropic now differ most.  Anthropic requires 30-day retention by default for its Covered Models, with exceptions only for organizations it finds eligible.  OpenAI announced on August 19, 2026 that it would keep offering ZDR on frontier models through a system it calls Private Safety Processing, and says GPT-6 Astra supports ZDR for eligible customers.
 
 Under ZDR with Private Safety Processing, selected interactions are encrypted and written to a storage bucket you own, in AWS, Azure, Google Cloud, or Oracle Cloud.  OpenAI keeps an index, not the content.  An automated review runs in a hardware-attested environment that disables human access, and only bounded safety signals come out.  You must keep those records for at least 30 days, and you can add your own encryption key on top of OpenAI's.  Where Private Safety Processing applies, both vendors keep 30 days of something.  The difference is whose storage holds it and who can read it.
 
@@ -200,7 +200,7 @@ If you want these settings reviewed and written down for your organization, my [
 
 ## Sources
 
-Everything above reflects OpenAI's and Microsoft's published documentation as of November 16, 2026.  Both revise these pages often, so check them before relying on a detail.
+Everything above reflects OpenAI's and Microsoft's published documentation as of November 16, 2026.  Both revise these pages often, so check them before relying on a detail.  Revised December 23, 2026 to update the line on Anthropic's Covered Models.
 
 - [Data controls in ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt), OpenAI Help Center
 - [How your data is used to improve model performance](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance), OpenAI Help Center
